@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 及更早版本的备份规则：登录 token 与本地草稿都不参与备份。 -->
+<full-backup-content>
+    <exclude domain="root" path="." />
+</full-backup-content>

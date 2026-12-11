@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 正式包只允许 HTTPS。调试包有另一份配置（src/debug/res/xml），放行明文 HTTP 方便本地联调。 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

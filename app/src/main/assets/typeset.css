@@ -1,0 +1,316 @@
+/*
+ * 预览用排版样式：移植自站点 src/app/globals.css 的 .typeset 与代码高亮部分。
+ * 站点样式改动后，这里要跟着同步。
+ *
+ * 页面由 HtmlWebView 拼装：深色模式时 <html> 带 class="dark"，
+ * 与站点一样靠变量切换（代码高亮是浅色 / 深色两套颜色变量）。
+ */
+
+:root {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --border: #e4e4e7;
+  --primary: #09090b;
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, "Noto Sans Mono", monospace;
+  --font-heading: var(--font-sans);
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #9f9fa9;
+  --border: #27272a;
+  --primary: #fafafa;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: 16px;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+.typeset {
+  --typeset-flow: 1.25em;
+  --typeset-leading: 1.75;
+  --typeset-muted: var(--muted-foreground);
+  --typeset-rule: var(--border);
+
+  font-size: 1.125rem;
+  line-height: var(--typeset-leading);
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 48rem) {
+  .typeset {
+    font-size: 1rem;
+  }
+}
+
+.typeset p {
+  margin-block: var(--typeset-flow) 0;
+}
+
+.typeset :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  margin-block-end: 0;
+}
+
+.typeset h1 {
+  margin-block-start: var(--typeset-flow);
+  font-size: 1.75em;
+  line-height: 1.3;
+}
+
+.typeset h2 {
+  margin-block-start: calc(var(--typeset-flow) * 1.4);
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+
+.typeset h3 {
+  margin-block-start: var(--typeset-flow);
+  font-size: 1.125em;
+  line-height: 1.45;
+}
+
+.typeset h4 {
+  margin-block-start: var(--typeset-flow);
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.typeset :is(h1, h2, h3, h4) code {
+  font-size: 0.9em;
+}
+
+.typeset :is(h1, h2, h3, h4) + * {
+  margin-block-start: 1em;
+}
+
+.typeset a {
+  text-decoration: underline;
+  text-decoration-color: rgba(9, 9, 11, 0.3);
+  text-decoration-thickness: 1px;
+}
+
+.dark .typeset a {
+  text-decoration-color: rgba(250, 250, 250, 0.3);
+}
+
+.typeset :is(strong, b) {
+  font-weight: 600;
+}
+
+.typeset mark {
+  background-color: #f4ce2366;
+  border-radius: 0.2em;
+  padding: 0.05em 0.15em;
+}
+
+.typeset :is(del, s) {
+  color: var(--typeset-muted);
+  text-decoration: line-through;
+}
+
+.typeset ul {
+  list-style-type: disc;
+}
+
+.typeset ol {
+  list-style-type: decimal;
+}
+
+.typeset :is(ul, ol) {
+  margin-block-start: var(--typeset-flow);
+  padding-inline-start: 1.5em;
+}
+
+.typeset li {
+  margin-block-start: 0.5em;
+  padding-inline-start: 0.4em;
+}
+
+.typeset :is(li > p, li > ul, li > ol) {
+  margin-block-start: 0.5em;
+}
+
+.typeset :is(ul, ol) > li::marker {
+  color: var(--muted-foreground);
+}
+
+.typeset ul.contains-task-list {
+  list-style: none;
+  padding-inline-start: 0.25em;
+}
+
+.typeset li.task-list-item > input[type="checkbox"] {
+  vertical-align: -0.1em;
+  accent-color: var(--primary);
+  margin-inline-end: 0.5em;
+}
+
+.typeset blockquote {
+  border-inline-start: 2px solid var(--typeset-rule);
+  margin-block-start: var(--typeset-flow);
+  margin-inline: 0;
+  padding-inline-start: 1em;
+}
+
+.typeset hr {
+  border: 0;
+  border-block-start: 1px solid var(--typeset-rule);
+  margin-block-start: calc(var(--typeset-flow) * 2.4);
+}
+
+.typeset :not(pre) > code {
+  background-color: var(--muted);
+  font-family: var(--font-mono);
+  border-radius: 0.3em;
+  padding: 0.125em 0.3em;
+  font-size: 0.85em;
+}
+
+.typeset pre {
+  background-color: var(--muted);
+  font-family: var(--font-mono);
+  tab-size: 2;
+  border-radius: var(--radius);
+  margin-block-start: calc(var(--typeset-flow) / 0.875);
+  padding: 0.75em 1em;
+  font-size: 0.875em;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.typeset pre code {
+  background-color: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.typeset kbd {
+  border: 1px solid var(--typeset-rule);
+  border-block-end-width: 2px;
+  border-radius: 0.3em;
+  padding: 0.0625em 0.35em;
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.typeset :is(img, video) {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  margin-block-start: var(--typeset-flow);
+}
+
+.typeset table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block-start: var(--typeset-flow);
+  font-size: 0.9375em;
+  display: block;
+  overflow-x: auto;
+}
+
+.typeset :is(th, td) {
+  border: 1px solid var(--typeset-rule);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+
+.typeset th {
+  background-color: var(--muted);
+}
+
+.typeset details {
+  margin-block-start: var(--typeset-flow);
+}
+
+.typeset summary {
+  cursor: pointer;
+}
+
+/* 代码高亮（shiki 双主题：浅色 / 深色） */
+[data-rehype-pretty-code-figure] {
+  margin-block-start: calc(var(--typeset-flow) / 0.875);
+}
+
+[data-rehype-pretty-code-figure] pre {
+  margin-block-start: 0;
+}
+
+[data-rehype-pretty-code-title] {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-block-end: 0.375rem;
+}
+
+[data-rehype-pretty-code-figure] figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-block-end: 0.375rem;
+}
+
+code[data-line-numbers] {
+  counter-reset: line;
+}
+
+code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.5rem;
+  margin-inline-end: 1rem;
+  text-align: right;
+  color: var(--muted-foreground);
+}
+
+[data-highlighted-line] {
+  background-color: rgba(9, 9, 11, 0.06);
+}
+
+.dark [data-highlighted-line] {
+  background-color: rgba(250, 250, 250, 0.06);
+}
+
+[data-highlighted-chars] {
+  background-color: rgba(9, 9, 11, 0.1);
+  border-radius: 0.2em;
+  padding: 0.1em 0.2em;
+}
+
+.dark [data-highlighted-chars] {
+  background-color: rgba(250, 250, 250, 0.1);
+}
+
+/* shiki 为每个词法单元输出浅色 / 深色两套颜色变量，切换主题时只需换用哪一套。 */
+[data-rehype-pretty-code-figure] span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+html.dark [data-rehype-pretty-code-figure] span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+  text-decoration: var(--shiki-dark-text-decoration);
+}
