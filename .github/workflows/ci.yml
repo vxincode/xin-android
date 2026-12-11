@@ -17,6 +17,5 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - uses: android-actions/setup-android@v3
-
+      # ubuntu 镜像自带 Android SDK 与已接受的许可证，缺的平台与构建工具由 AGP 自动下载
       - run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon
