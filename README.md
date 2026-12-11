@@ -1,8 +1,10 @@
 # XIN（Android）
 
+[![CI](https://github.com/vxincode/xin-android/actions/workflows/ci.yml/badge.svg)](https://github.com/vxincode/xin-android/actions/workflows/ci.yml)
+
 `https://xin.lt` 的专用安卓后台客户端：管理文章、写文章、发说说、看运维。
 
-接口复用博客现有的 `/api/v1`（博客仓库是 `xin-blog`）。后端另有三处小改动：
+接口复用博客现有的 `/api/v1`（博客仓库是 [vxincode/xin-blog](https://github.com/vxincode/xin-blog)）。后端另有三处小改动：
 
 - 登录接口支持 `rememberMe`：安卓端带这个字段时签发 180 天的令牌（Web 后台的 Cookie 仍是 7 天）。
 - 新增公开的健康探针 `GET /api/v1/health`：返回应用、数据库、Redis 三项的状态与延迟。
@@ -43,7 +45,7 @@
 
 ## 本地联调
 
-后端在 `xin-blog` 仓库，`npm run dev` 启动后默认 3000 端口。构建时把站点地址指到本地：
+后端在 [vxincode/xin-blog](https://github.com/vxincode/xin-blog) 仓库，`npm run dev` 启动后默认 3000 端口。构建时把站点地址指到本地：
 
 - 模拟器：`adb reverse tcp:3000 tcp:3000`，然后 `./gradlew :app:assembleDebug -PsiteUrl=http://localhost:3000`。
 - 真机：手机与电脑在同一网段，`./gradlew :app:assembleDebug -PsiteUrl=http://<电脑 IP>:3000`。
